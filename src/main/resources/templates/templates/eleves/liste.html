@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion Élèves</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+<h1>Liste des Élèves</h1>
+<a href="/eleves/new" class="btn btn-primary mb-3">Nouvel Élève</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Nom Complet</th>
+        <th>Filière</th>
+        <th>Dossier Admin (Auto)</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="e : ${listeEleves}">
+        <td th:text="${e.id}"></td>
+        <td th:text="${e.nom + ' ' + e.prenom}"></td>
+        <td th:text="${e.filiere != null ? e.filiere.code : '-'}"></td>
+        <td th:text="${e.dossierAdministratif != null ? e.dossierAdministratif.numeroInscription : 'En attente'}"></td>
+        <td>
+            <a th:href="@{/eleves/delete/{id}(id=${e.id})}" class="btn btn-danger btn-sm"
+               onclick="return confirm('Supprimer ?')">Supprimer</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/static" class="btn btn-secondary">Retour Accueil</a>
+</body>
+</html>
